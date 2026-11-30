@@ -4,9 +4,9 @@ const GLYPHS = ".:-=+*#%@";
 
 function buildNameCellsFromText(scale: number): { cols: number; rows: number; cells: number[][] } {
   // grid dimensions
-  const baseCols = scale === 1 ? 46 : 92;
+  const baseCols = scale === 1 ? 62 : 115;
   const cols = baseCols;
-  const rows = Math.round(cols * 0.22);
+  const rows = Math.round(cols * 0.28);
   const cells: number[][] = Array.from({ length: rows }, () => Array(cols).fill(0));
 
   // render the name to an offscreen canvas and sample brightness
@@ -21,15 +21,15 @@ function buildNameCellsFromText(scale: number): { cols: number; rows: number; ce
   octx.fillStyle = "#fff";
   octx.textAlign = "center";
   octx.textBaseline = "middle";
-  const fontSize = Math.floor(rows * 0.48);
-  octx.font = `700 ${fontSize}px "Martian Mono", ui-monospace, monospace`;
+  const fontSize = Math.floor(rows * 0.35);
+  octx.font = `750 ${fontSize}px "Martian Mono", ui-monospace, monospace`;
   octx.fillText("Navdeep Tekula", cols / 2, rows / 2);
 
   const data = octx.getImageData(0, 0, cols, rows).data;
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const i = (r * cols + c) * 4;
-      const brightness = (data[i] + data[i + 1] + data[i + 2] + 100) / 3 / 255;
+      const brightness = (data[i] + data[i + 1] + data[i + 2] + 1) / 3 / 255;
       if (brightness > 0.05) {
         // radial fade for tonal depth
         const cx = cols / 2;
